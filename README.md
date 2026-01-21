@@ -14,7 +14,7 @@ The system consists of three main components:
 
 ```
 ┌─────────────────┐
-│  Google Sheets  │
+│      Sheets     │
 └────────┬────────┘
          │
          ▼
@@ -66,7 +66,7 @@ The system consists of three main components:
 ### System Requirements
 
 - **Python**: 3.10+ (Python 3.12 recommended)
-- **Virtual Display**: Required for headless Chrome automation (Xvfb or similar)
+- **Virtual Display**: Required for headless Chrome automation (Xvfb or similar), for hard to crawl sites best to deploy api.py on a physical windows machine as well.
 - **Chrome/Chromium**: Installed on API server machines
 - **Network**: Access to Google Sheets API and target websites
 
@@ -81,7 +81,7 @@ sudo apt-get install -y xvfb
 
 # Start virtual display (run before starting API)
 export DISPLAY=:99
-Xvfb :99 -screen 0 1024x768x24 &
+Xvfb :99 -screen 0 1920x1024 &
 ```
 
 Or use a display manager if you have a physical display available.
@@ -173,7 +173,7 @@ python load_urls_from_sheet_to_db.py
 This will:
 - Fetch URLs from the specified Google Sheet
 - Parse comma-separated URLs in the `dealer_url` column
-- Insert unique URLs into the `websites` table in `hermes_data.db`
+- Insert unique URLs into the `websites` table in `data.db`
 
 ### 2. Start API Server(s)
 
@@ -182,7 +182,7 @@ On each API server machine:
 ```bash
 # Set up virtual display (if headless)
 export DISPLAY=:99
-Xvfb :99 -screen 0 1024x768x24 &
+Xvfb :99 -screen 0 1920x1024 &
 
 # Navigate to API directory
 cd /home/domain_classifier
@@ -341,11 +341,4 @@ Fetches and analyzes a website.
 - **`stop_api.sh`**: Stops the API server using the PID file
 - **`chrome_cleanup.sh`**: Cleans up Chrome processes and temporary files
 
-## License
-
-[Specify your license here]
-
-## Contributing
-
-[Add contribution guidelines if applicable]
 

@@ -12,7 +12,7 @@ import os
 
 app = FastAPI()
 
-
+# proxies list here, replace the example proxies
 PROXIES = [
     'http://p100.dynaprox.com:8899',
     'http://p100.dynaprox.com:8900',

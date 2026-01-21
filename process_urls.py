@@ -4,7 +4,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
-
+# These are example api.py deployments, replace with real deployments or can use localhost:8000 as well.
 API_SERVERS = [
     'http://165.140.238.59:8000/fetch-details',
     'http://158.120.255.223:8000/fetch-details',

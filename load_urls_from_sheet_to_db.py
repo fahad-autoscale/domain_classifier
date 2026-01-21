@@ -2,17 +2,14 @@ import pandas as pd
 import sqlite3
 
 # 1) Use the raw-CSV export URL
-sheet_id = "1h-lQdezvpHpoRPpJjsZOOPSA0ZjUSjlzGWFpBeEwuqQ"
+sheet_id = "sheet id here"
 gid      = "0"                      # tab ID; 0 = first sheet
-sheet_csv_url = (
-    f"https://docs.google.com/spreadsheets/d/{sheet_id}/export"
-    f"?format=csv&gid={gid}"
-)
+sheet_csv_url = ("sheet url here")
 
 df = pd.read_csv(sheet_csv_url) 
 
 # 2) Load into SQLite exactly as before
-conn = sqlite3.connect("hermes_data.db")
+conn = sqlite3.connect("data.db")
 cursor = conn.cursor()
 
 cursor.execute("""
