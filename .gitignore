@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.egg-info/
+dist/
+build/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+hermes_data.db
+data.db
+
+# Logs
+*.log
+logs/
+/var/log/dyna-api/
+
+# PID files
+*.pid
+/var/run/dyna-api.pid
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+/tmp/
+*.tmp
+*.temp
+
+# Chrome/Chromium temp files
+uc_*
+
+# Screenshots
+*.png
+!README_assets/*.png
+
